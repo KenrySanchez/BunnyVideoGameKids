@@ -4,14 +4,14 @@ using UnityEngine.UI;
 using TMPro;
 using ConejoPascua.Core;
 using ConejoPascua.Bunny;
+using ConejoPascua.Data;
 
 namespace ConejoPascua.UI
 {
     /// <summary>
     /// CallingUIController - Controla la interfaz de la pantalla de "marcando...".
-    /// Muestra una animación de puntos suspensivos mientras simula la conexión,
-    /// y tras un tiempo determinado avanza automáticamente a la VideoCallScene.
-    /// El usuario puede cancelar en cualquier momento con el botón correspondiente.
+    /// UI estilo Google Meet para niños con animación de ring expandiéndose,
+    /// preview del conejo y puntos suspensivos animados.
     /// </summary>
     public class CallingUIController : MonoBehaviour
     {
@@ -29,6 +29,9 @@ namespace ConejoPascua.UI
         [Tooltip("Botón para cancelar la llamada y regresar a HomeScene.")]
         [SerializeField] private Button cancelButton;
 
+        [Tooltip("Imagen del botón de cancelar.")]
+        [SerializeField] private Image cancelButtonImage;
+
         [Tooltip("Imagen de fondo de la pantalla de llamada.")]
         [SerializeField] private Image backgroundImage;
 
@@ -37,6 +40,24 @@ namespace ConejoPascua.UI
 
         [Tooltip("Imagen para la previsualización pequeña del conejo mientras se está llamando.")]
         [SerializeField] private RawImage bunnyPreviewImage;
+
+        [Header("Animación de Ring")]
+        [Tooltip("Círculos que se expanden para el efecto de ring/llamando.")]
+        [SerializeField] private Image[] ringCircles;
+
+        [Tooltip("Container central para el avatar/preview del conejo.")]
+        [SerializeField] private RectTransform avatarContainer;
+
+        [Tooltip("Imagen circular del avatar del conejo.")]
+        [SerializeField] private Image bunnyAvatarImage;
+
+        [Header("Canvas Group")]
+        [Tooltip("CanvasGroup para transiciones de la UI.")]
+        [SerializeField] private CanvasGroup mainCanvasGroup;
+
+        [Header("Configuración de Estilos")]
+        [Tooltip("Configuración de UI (colores, tamaños, animaciones).")]
+        [SerializeField] private UIConfig uiConfig;
 
         // ─────────────────────────────────────────────
         // Referencias al conejo
@@ -75,6 +96,12 @@ namespace ConejoPascua.UI
         /// <summary>Referencia a la coroutine de auto-avance a VideoCall.</summary>
         private Coroutine _coroutineAutoAvance;
 
+        /// <summary>Referencia a la coroutine de animación de ring.</summary>
+        private Coroutine _coroutineRing;
+
+        /// <summary>Referencia a la coroutine de pulso del avatar.</summary>
+        private Coroutine _coroutineAvatarPulse;
+
         /// <summary>Indica si la pantalla está activa y procesando lógica.</summary>
         private bool _estaActiva = false;
 
@@ -101,6 +128,9 @@ namespace ConejoPascua.UI
             // Marcar como activa
             _estaActiva = true;
 
+            // Aplicar estilos de UIConfig
+            AplicarEstilosUI();
+
             // Configurar el botón de cancelar
             ConfigurarBotonCancelar();
 
@@ -110,13 +140,138 @@ namespace ConejoPascua.UI
             // Iniciar la animación de puntos suspensivos
             IniciarAnimacionPuntos();
 
+            // Iniciar la animación de ring
+            IniciarAnimacionRing();
+
             // Iniciar el contador de auto-avance a VideoCall
             IniciarAutoAvance();
 
             // Indicar al conejo que entre en animación de "esperando"
             ConfigurarAnimacionConejo();
 
+            // Animación de entrada
+            StartCoroutine(AnimacionEntrada());
+
             Debug.Log("[CallingUIController] Pantalla de llamada iniciada.");
+        }
+
+        /// <summary>
+        /// Aplica los estilos de UIConfig a los elementos de la UI.
+        /// </summary>
+        private void AplicarEstilosUI()
+        {
+            if (uiConfig == null)
+            {
+                Debug.LogWarning("[CallingUIController] UIConfig no asignado. Usando estilos por defecto.");
+                return;
+            }
+
+            // Aplicar color al fondo
+            if (backgroundImage != null)
+            {
+                backgroundImage.color = uiConfig.azulFondo;
+            }
+
+            // Aplicar color al botón de cancelar
+            if (cancelButtonImage != null)
+            {
+                cancelButtonImage.color = uiConfig.rojoColgar;
+            }
+
+            // Aplicar color al texto de llamando
+            if (callingStatusText != null)
+            {
+                callingStatusText.fontSize = uiConfig.tituloFontSize;
+                callingStatusText.color = uiConfig.textoOscuro;
+            }
+
+            // Aplicar color al nombre del conejo
+            if (bunnyNameText != null)
+            {
+                bunnyNameText.fontSize = uiConfig.subtituloFontSize;
+                bunnyNameText.color = uiConfig.verdePastel;
+            }
+
+            // Configurar los círculos de ring con el color apropiado
+            if (ringCircles != null)
+            {
+                foreach (var ring in ringCircles)
+                {
+                    if (ring != null)
+                    {
+                        ring.color = uiConfig.ringColor;
+                    }
+                }
+            }
+
+            Debug.Log("[CallingUIController] Estilos de UIConfig aplicados.");
+        }
+
+        /// <summary>
+        /// Animación de entrada de la pantalla de llamada.
+        /// </summary>
+        private IEnumerator AnimacionEntrada()
+        {
+            // Preparar elementos para la animación
+            if (mainCanvasGroup != null)
+            {
+                mainCanvasGroup.alpha = 0f;
+            }
+
+            if (avatarContainer != null)
+            {
+                avatarContainer.localScale = Vector3.zero;
+            }
+
+            yield return new WaitForSeconds(0.05f);
+
+            // Fade in del canvas
+            if (mainCanvasGroup != null && UITransitionManager.Instance != null)
+            {
+                UITransitionManager.Instance.FadeIn(mainCanvasGroup, 0.3f);
+            }
+            else if (mainCanvasGroup != null)
+            {
+                mainCanvasGroup.alpha = 1f;
+            }
+
+            yield return new WaitForSeconds(0.15f);
+
+            // Pop in del avatar
+            if (avatarContainer != null && UITransitionManager.Instance != null)
+            {
+                UITransitionManager.Instance.PopIn(avatarContainer, 0.4f, () =>
+                {
+                    // Iniciar pulso suave del avatar después del pop in
+                    _coroutineAvatarPulse = StartCoroutine(AnimarPulsoAvatar());
+                });
+            }
+            else if (avatarContainer != null)
+            {
+                avatarContainer.localScale = Vector3.one;
+                _coroutineAvatarPulse = StartCoroutine(AnimarPulsoAvatar());
+            }
+        }
+
+        /// <summary>
+        /// Anima un pulso suave en el avatar mientras se llama.
+        /// </summary>
+        private IEnumerator AnimarPulsoAvatar()
+        {
+            if (avatarContainer == null) yield break;
+
+            Vector3 escalaBase = Vector3.one;
+            float tiempo = 0f;
+            float velocidad = 1.5f;
+            float intensidad = 0.05f; // Pulso muy suave
+
+            while (_estaActiva)
+            {
+                tiempo += Time.deltaTime * velocidad;
+                float pulso = 1f + intensidad * Mathf.Sin(tiempo * Mathf.PI * 2f);
+                avatarContainer.localScale = escalaBase * pulso;
+                yield return null;
+            }
         }
 
         private void OnDestroy()
@@ -187,6 +342,100 @@ namespace ConejoPascua.UI
             {
                 Debug.Log("[CallingUIController] No se encontró BunnyController en la escena.");
             }
+        }
+
+        // ─────────────────────────────────────────────
+        // Animación de Ring (Círculos expandiéndose)
+        // ─────────────────────────────────────────────
+
+        /// <summary>
+        /// Inicia la animación de ring con círculos expandiéndose.
+        /// </summary>
+        private void IniciarAnimacionRing()
+        {
+            if (ringCircles == null || ringCircles.Length == 0)
+            {
+                Debug.Log("[CallingUIController] No hay círculos de ring configurados.");
+                return;
+            }
+
+            if (_coroutineRing != null)
+                StopCoroutine(_coroutineRing);
+
+            // Obtener configuración del UIConfig o usar valores por defecto
+            float maxScale = uiConfig != null ? uiConfig.ringMaxScale : 2f;
+            float duration = uiConfig != null ? uiConfig.ringCycleDuration : 1.2f;
+            Color ringColor = uiConfig != null ? uiConfig.ringColor : new Color(0.565f, 0.933f, 0.565f, 0.5f);
+
+            _coroutineRing = StartCoroutine(AnimarRingCircles(maxScale, duration, ringColor));
+        }
+
+        /// <summary>
+        /// Coroutine que anima los círculos de ring expandiéndose secuencialmente.
+        /// </summary>
+        private IEnumerator AnimarRingCircles(float maxScale, float cycleDuration, Color ringColor)
+        {
+            // Calcular delay entre cada círculo
+            float delayEntreCirculos = cycleDuration / ringCircles.Length;
+
+            // Inicializar todos los círculos
+            foreach (var ring in ringCircles)
+            {
+                if (ring != null)
+                {
+                    ring.transform.localScale = Vector3.one;
+                    ring.color = ringColor;
+                }
+            }
+
+            while (_estaActiva)
+            {
+                // Lanzar cada círculo con delay
+                for (int i = 0; i < ringCircles.Length; i++)
+                {
+                    if (ringCircles[i] != null)
+                    {
+                        StartCoroutine(AnimarCirculoIndividual(ringCircles[i], maxScale, cycleDuration, ringColor));
+                    }
+                    yield return new WaitForSeconds(delayEntreCirculos);
+                }
+            }
+        }
+
+        /// <summary>
+        /// Anima un círculo individual expandiéndose y desvaneciéndose.
+        /// </summary>
+        private IEnumerator AnimarCirculoIndividual(Image ring, float maxScale, float duration, Color baseColor)
+        {
+            if (ring == null) yield break;
+
+            Vector3 escalaInicial = Vector3.one;
+            Vector3 escalaFinal = Vector3.one * maxScale;
+            Color colorInicial = baseColor;
+            Color colorFinal = new Color(baseColor.r, baseColor.g, baseColor.b, 0f);
+
+            ring.transform.localScale = escalaInicial;
+            ring.color = colorInicial;
+
+            float tiempo = 0f;
+
+            while (tiempo < duration)
+            {
+                tiempo += Time.deltaTime;
+                float t = tiempo / duration;
+
+                // Ease out para un efecto más natural
+                float easedT = 1f - Mathf.Pow(1f - t, 3f); // EaseOutCubic
+
+                ring.transform.localScale = Vector3.Lerp(escalaInicial, escalaFinal, easedT);
+                ring.color = Color.Lerp(colorInicial, colorFinal, easedT);
+
+                yield return null;
+            }
+
+            // Reset para el siguiente ciclo
+            ring.transform.localScale = escalaInicial;
+            ring.color = colorInicial;
         }
 
         // ─────────────────────────────────────────────
@@ -283,7 +532,7 @@ namespace ConejoPascua.UI
 
         /// <summary>
         /// Callback del botón "Cancelar".
-        /// Detiene todas las coroutines y regresa a HomeScene.
+        /// Detiene todas las coroutines y regresa a HomeScene con animación.
         /// </summary>
         private void OnCancelButtonPressed()
         {
@@ -295,12 +544,43 @@ namespace ConejoPascua.UI
 
             Debug.Log("[CallingUIController] Llamada cancelada por el usuario.");
 
+            // Deshabilitar botón para evitar múltiples pulsaciones
+            if (cancelButton != null)
+                cancelButton.interactable = false;
+
             // Marcar como inactiva para detener las coroutines
             _estaActiva = false;
             DetenerTodasLasCoroutines();
 
-            // Navegar de vuelta a HomeScene
-            ProcederAHome();
+            // Animación de salida y luego navegar
+            StartCoroutine(AnimacionSalida(() => ProcederAHome()));
+        }
+
+        /// <summary>
+        /// Animación de salida antes de cambiar de escena.
+        /// </summary>
+        private IEnumerator AnimacionSalida(System.Action onComplete)
+        {
+            // Efecto de presionar el botón
+            if (cancelButton != null && UITransitionManager.Instance != null)
+            {
+                UITransitionManager.Instance.ButtonPress(cancelButton.transform, 0.9f, 0.1f);
+            }
+
+            yield return new WaitForSeconds(0.1f);
+
+            // Fade out del canvas
+            if (mainCanvasGroup != null && UITransitionManager.Instance != null)
+            {
+                UITransitionManager.Instance.FadeOut(mainCanvasGroup, 0.2f, onComplete: () =>
+                {
+                    onComplete?.Invoke();
+                });
+            }
+            else
+            {
+                onComplete?.Invoke();
+            }
         }
 
         // ─────────────────────────────────────────────
@@ -358,6 +638,18 @@ namespace ConejoPascua.UI
             {
                 StopCoroutine(_coroutineAutoAvance);
                 _coroutineAutoAvance = null;
+            }
+
+            if (_coroutineRing != null)
+            {
+                StopCoroutine(_coroutineRing);
+                _coroutineRing = null;
+            }
+
+            if (_coroutineAvatarPulse != null)
+            {
+                StopCoroutine(_coroutineAvatarPulse);
+                _coroutineAvatarPulse = null;
             }
         }
 

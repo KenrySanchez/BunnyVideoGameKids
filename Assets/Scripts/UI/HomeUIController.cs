@@ -4,13 +4,14 @@ using UnityEngine.UI;
 using TMPro;
 using ConejoPascua.Core;
 using ConejoPascua.Bunny;
+using ConejoPascua.Data;
 
 namespace ConejoPascua.UI
 {
     /// <summary>
     /// HomeUIController - Controlador de la interfaz de la pantalla principal (HomeScene).
-    /// Gestiona el botón "Llamar al Conejo", el título de bienvenida y la animación
-    /// idle del conejo mientras el niño está en la pantalla de inicio.
+    /// UI estilo Google Meet para niños: botón gigante "LLAMAR CONEJO" con pulse,
+    /// settings PIN pequeño, colores pasteles y transiciones suaves.
     /// </summary>
     public class HomeUIController : MonoBehaviour
     {
@@ -18,9 +19,12 @@ namespace ConejoPascua.UI
         // Referencias UI
         // ─────────────────────────────────────────────
 
-        [Header("Elementos de UI")]
-        [Tooltip("Botón principal para iniciar la llamada al conejo.")]
+        [Header("Elementos de UI Principal")]
+        [Tooltip("Botón principal gigante para iniciar la llamada al conejo.")]
         [SerializeField] private Button callButton;
+
+        [Tooltip("Imagen del botón de llamar (para aplicar colores).")]
+        [SerializeField] private Image callButtonImage;
 
         [Tooltip("Texto del título de bienvenida (TextMeshPro).")]
         [SerializeField] private TextMeshProUGUI titleText;
@@ -31,8 +35,19 @@ namespace ConejoPascua.UI
         [Tooltip("Texto del botón de llamar (para animarlo opcionalmente).")]
         [SerializeField] private TextMeshProUGUI callButtonText;
 
-        [Tooltip("Botón para acceder a la configuración (usualmente con un PIN).")]
+        [Header("Settings PIN (Esquina)")]
+        [Tooltip("Botón pequeño para acceder a la configuración (usualmente con un PIN).")]
         [SerializeField] private Button settingsButton;
+
+        [Tooltip("Imagen del icono de settings.")]
+        [SerializeField] private Image settingsIcon;
+
+        [Tooltip("Panel de entrada de PIN (se activa al presionar settings).")]
+        [SerializeField] private GameObject pinPanel;
+
+        [Header("Canvas Group (para transiciones)")]
+        [Tooltip("CanvasGroup para fade-in de toda la UI.")]
+        [SerializeField] private CanvasGroup mainCanvasGroup;
 
         // ─────────────────────────────────────────────
         // Referencias de lógica
@@ -42,16 +57,20 @@ namespace ConejoPascua.UI
         [Tooltip("Controlador del conejo presente en esta escena.")]
         [SerializeField] private BunnyController bunnyController;
 
+        [Header("Configuración de Estilos")]
+        [Tooltip("Configuración de UI (colores, tamaños, animaciones).")]
+        [SerializeField] private UIConfig uiConfig;
+
         // ─────────────────────────────────────────────
         // Configuración de texto
         // ─────────────────────────────────────────────
 
         [Header("Configuración de Texto")]
         [Tooltip("Texto que se muestra en el título de bienvenida.")]
-        [SerializeField] private string welcomeTitle = "¡Bienvenido a la videollamada con el Conejo de Pascua!";
+        [SerializeField] private string welcomeTitle = "¡Hola! ¿Quieres hablar con el Conejito?";
 
         [Tooltip("Texto que se muestra en el botón de llamar.")]
-        [SerializeField] private string callButtonLabel = "📞 LLAMAR CONEJO";
+        [SerializeField] private string callButtonLabel = "LLAMAR CONEJO";
 
         // ─────────────────────────────────────────────
         // Configuración de animación del botón
@@ -63,11 +82,11 @@ namespace ConejoPascua.UI
 
         [Tooltip("Escala máxima del pulso del botón (1.0 = tamaño normal).")]
         [Range(1.0f, 1.3f)]
-        [SerializeField] private float buttonPulseScale = 1.1f;
+        [SerializeField] private float buttonPulseScale = 1.15f;
 
         [Tooltip("Velocidad del pulso del botón.")]
         [Range(0.5f, 3.0f)]
-        [SerializeField] private float buttonPulseSpeed = 1.2f;
+        [SerializeField] private float buttonPulseSpeed = 0.8f;
 
         // ─────────────────────────────────────────────
         // Estado interno
@@ -78,6 +97,9 @@ namespace ConejoPascua.UI
 
         /// <summary>Indica si el botón de llamar ya fue presionado (evita doble tap).</summary>
         private bool _llamadaIniciada = false;
+
+        /// <summary>Indica si la UI ya hizo su entrada animada.</summary>
+        private bool _entryAnimationCompleted = false;
 
         // ─────────────────────────────────────────────
         // Unity Lifecycle
@@ -118,6 +140,9 @@ namespace ConejoPascua.UI
 
         private void Start()
         {
+            // Aplicar estilos de UIConfig
+            AplicarEstilosUI();
+
             // Inicializar textos de la UI
             InicializarTextos();
 
@@ -127,19 +152,119 @@ namespace ConejoPascua.UI
             // Configurar listener del botón de configuración
             ConfigurarBotonSettings();
 
+            // Ocultar panel de PIN por defecto
+            if (pinPanel != null)
+                pinPanel.SetActive(false);
+
             // Activar animación idle del conejo al entrar a HomeScene
             IniciarAnimacionIdle();
-
-            // Iniciar animación de pulso del botón si está habilitada
-            if (animateCallButton && callButton != null)
-            {
-                _coroutineAnimacionBoton = StartCoroutine(AnimarPulsoBoton());
-            }
 
             // Resetear flag de llamada iniciada
             _llamadaIniciada = false;
 
+            // Iniciar animación de entrada
+            StartCoroutine(AnimacionEntrada());
+
             Debug.Log("[HomeUIController] Start completado. Pantalla principal lista.");
+        }
+
+        /// <summary>
+        /// Animación de entrada suave cuando se carga la escena.
+        /// </summary>
+        private IEnumerator AnimacionEntrada()
+        {
+            // Preparar UI para fade in
+            if (mainCanvasGroup != null)
+            {
+                mainCanvasGroup.alpha = 0f;
+            }
+
+            // Esconder el botón para pop in
+            if (callButton != null)
+            {
+                callButton.transform.localScale = Vector3.zero;
+            }
+
+            // Pequeña pausa antes de la animación
+            yield return new WaitForSeconds(0.1f);
+
+            // Fade in del canvas
+            if (mainCanvasGroup != null && UITransitionManager.Instance != null)
+            {
+                UITransitionManager.Instance.FadeIn(mainCanvasGroup, 0.4f);
+            }
+            else if (mainCanvasGroup != null)
+            {
+                mainCanvasGroup.alpha = 1f;
+            }
+
+            yield return new WaitForSeconds(0.2f);
+
+            // Pop in del botón gigante
+            if (callButton != null && UITransitionManager.Instance != null)
+            {
+                UITransitionManager.Instance.PopIn(callButton.transform, 0.5f, () =>
+                {
+                    _entryAnimationCompleted = true;
+                    // Iniciar animación de pulso después del pop in
+                    if (animateCallButton)
+                    {
+                        _coroutineAnimacionBoton = StartCoroutine(AnimarPulsoBotonMejorado());
+                    }
+                });
+            }
+            else if (callButton != null)
+            {
+                callButton.transform.localScale = Vector3.one;
+                _entryAnimationCompleted = true;
+                if (animateCallButton)
+                {
+                    _coroutineAnimacionBoton = StartCoroutine(AnimarPulsoBotonMejorado());
+                }
+            }
+        }
+
+        /// <summary>
+        /// Aplica los estilos de UIConfig a los elementos de la UI.
+        /// </summary>
+        private void AplicarEstilosUI()
+        {
+            if (uiConfig == null)
+            {
+                Debug.LogWarning("[HomeUIController] UIConfig no asignado. Usando estilos por defecto.");
+                return;
+            }
+
+            // Aplicar color al fondo
+            if (backgroundImage != null)
+            {
+                backgroundImage.color = uiConfig.azulFondo;
+            }
+
+            // Aplicar color al botón de llamar (rosa pastel)
+            if (callButtonImage != null)
+            {
+                callButtonImage.color = uiConfig.rosaPastel;
+            }
+
+            // Aplicar tamaño de fuente al título
+            if (titleText != null)
+            {
+                titleText.fontSize = uiConfig.tituloFontSize;
+                titleText.color = uiConfig.textoOscuro;
+            }
+
+            // Aplicar tamaño de fuente al texto del botón
+            if (callButtonText != null)
+            {
+                callButtonText.fontSize = uiConfig.botonFontSize;
+            }
+
+            // Aplicar configuración de pulso
+            buttonPulseScale = uiConfig.pulsarEscalaMax;
+            buttonPulseSpeed = uiConfig.pulsarVelocidad;
+
+            Debug.Log("[HomeUIController] Estilos de UIConfig aplicados.");
         }
 
         private void OnDestroy()
@@ -250,7 +375,7 @@ namespace ConejoPascua.UI
 
         /// <summary>
         /// Callback del botón "Llamar al Conejo".
-        /// Navega a CallingScene con protección contra doble tap.
+        /// Navega a CallingScene con protección contra doble tap y animación de presionar.
         /// </summary>
         private void OnCallButtonPressed()
         {
@@ -261,45 +386,49 @@ namespace ConejoPascua.UI
                 return;
             }
 
+            // Esperar a que la animación de entrada termine
+            if (!_entryAnimationCompleted)
+            {
+                Debug.Log("[HomeUIController] Esperando a que la animación de entrada termine.");
+                return;
+            }
+
             _llamadaIniciada = true;
 
             // Deshabilitar el botón visualmente para dar feedback al niño
             if (callButton != null)
                 callButton.interactable = false;
 
-            // Detener animación de pulso
-            if (_coroutineAnimacionBoton != null)
-            {
-                StopCoroutine(_coroutineAnimacionBoton);
-                _coroutineAnimacionBoton = null;
-            }
+            Debug.Log("[HomeUIController] Botón de llamar presionado. Animando y navegando a CallingScene...");
 
-            // Restaurar escala del botón
-            if (callButton != null)
-                callButton.transform.localScale = Vector3.one;
-
-            Debug.Log("[HomeUIController] Botón de llamar presionado. Navegando a CallingScene...");
-
-            // Navegar a la escena de marcación
-            if (AppSceneManager.Instance != null)
-            {
-                AppSceneManager.Instance.GoToCalling();
-            }
-            else
-            {
-                Debug.LogError("[HomeUIController] AppSceneManager no encontrado. " +
-                               "¿Está presente en la escena?");
-            }
+            // Iniciar animación de presionar y luego navegar
+            StartCoroutine(AnimacionBotonPresionado());
         }
 
         /// <summary>
-        /// Callback del botón \"Settings\".
-        /// Por ahora, solo registra un mensaje. En el futuro, podría abrir un panel de configuración con PIN.
+        /// Callback del botón "Settings".
+        /// Abre el panel de entrada de PIN para acceso parental.
         /// </summary>
         private void OnSettingsButtonPressed()
         {
-            Debug.Log("[HomeUIController] Botón de Settings presionado. Implementar lógica de PIN/configuración.");
-            // TODO: Implementar lógica para abrir un panel de configuración con entrada de PIN.
+            Debug.Log("[HomeUIController] Botón de Settings presionado. Mostrando panel de PIN.");
+
+            // Efecto de presionar el botón de settings
+            if (settingsButton != null && UITransitionManager.Instance != null)
+            {
+                UITransitionManager.Instance.ButtonPress(settingsButton.transform, 0.9f, 0.08f);
+            }
+
+            // Mostrar panel de PIN
+            TogglePinPanel(true);
+        }
+
+        /// <summary>
+        /// Cierra el panel de PIN (llamado por botón de cerrar dentro del panel).
+        /// </summary>
+        public void ClosePinPanel()
+        {
+            TogglePinPanel(false);
         }
 
         // ─────────────────────────────────────────────
@@ -377,6 +506,119 @@ namespace ConejoPascua.UI
 
                 // Pausa entre pulsos para que no sea demasiado frenético
                 yield return new WaitForSeconds(0.4f);
+            }
+        }
+
+        /// <summary>
+        /// Versión mejorada del pulso con EaseOutElastic para efecto más bouncy y atractivo para niños.
+        /// </summary>
+        private IEnumerator AnimarPulsoBotonMejorado()
+        {
+            if (callButton == null) yield break;
+
+            Transform botonTransform = callButton.transform;
+            Vector3 escalaBase = Vector3.one;
+            float tiempo = 0f;
+
+            Debug.Log("[HomeUIController] Animación de pulso mejorada del botón iniciada.");
+
+            while (true)
+            {
+                tiempo += Time.deltaTime * buttonPulseSpeed;
+
+                // Función de pulso suave con breathing effect
+                float pulso = 1f + (buttonPulseScale - 1f) * (Mathf.Sin(tiempo * Mathf.PI * 2f) * 0.5f + 0.5f);
+                botonTransform.localScale = escalaBase * pulso;
+
+                yield return null;
+            }
+        }
+
+        /// <summary>
+        /// Muestra u oculta el panel de PIN con animación.
+        /// </summary>
+        public void TogglePinPanel(bool mostrar)
+        {
+            if (pinPanel == null) return;
+
+            if (mostrar)
+            {
+                pinPanel.SetActive(true);
+                CanvasGroup pinCanvasGroup = pinPanel.GetComponent<CanvasGroup>();
+                if (pinCanvasGroup != null && UITransitionManager.Instance != null)
+                {
+                    UITransitionManager.Instance.FadeIn(pinCanvasGroup, 0.3f);
+                }
+            }
+            else
+            {
+                CanvasGroup pinCanvasGroup = pinPanel.GetComponent<CanvasGroup>();
+                if (pinCanvasGroup != null && UITransitionManager.Instance != null)
+                {
+                    UITransitionManager.Instance.FadeOut(pinCanvasGroup, 0.2f, onComplete: () =>
+                    {
+                        pinPanel.SetActive(false);
+                    });
+                }
+                else
+                {
+                    pinPanel.SetActive(false);
+                }
+            }
+        }
+
+        /// <summary>
+        /// Efecto de presionar el botón antes de navegar.
+        /// </summary>
+        private IEnumerator AnimacionBotonPresionado()
+        {
+            if (callButton == null) yield break;
+
+            // Detener el pulso
+            if (_coroutineAnimacionBoton != null)
+            {
+                StopCoroutine(_coroutineAnimacionBoton);
+                _coroutineAnimacionBoton = null;
+            }
+
+            Transform botonTransform = callButton.transform;
+
+            // Usar UITransitionManager si está disponible
+            if (UITransitionManager.Instance != null)
+            {
+                yield return UITransitionManager.Instance.ButtonPress(botonTransform, 0.92f, 0.1f);
+            }
+            else
+            {
+                // Fallback: animación manual
+                Vector3 escalaOriginal = Vector3.one;
+                Vector3 escalaPresionada = escalaOriginal * 0.92f;
+
+                float duracion = 0.1f;
+                float tiempo = 0f;
+
+                // Scale down
+                while (tiempo < duracion)
+                {
+                    tiempo += Time.deltaTime;
+                    botonTransform.localScale = Vector3.Lerp(escalaOriginal, escalaPresionada, tiempo / duracion);
+                    yield return null;
+                }
+
+                // Scale up
+                tiempo = 0f;
+                while (tiempo < duracion)
+                {
+                    tiempo += Time.deltaTime;
+                    botonTransform.localScale = Vector3.Lerp(escalaPresionada, escalaOriginal, tiempo / duracion);
+                    yield return null;
+                }
+            }
+
+            // Navegar a CallingScene
+            if (AppSceneManager.Instance != null)
+            {
+                AppSceneManager.Instance.GoToCalling();
             }
         }
     }
