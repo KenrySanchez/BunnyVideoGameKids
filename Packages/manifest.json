@@ -1,0 +1,29 @@
+{
+  "dependencies": {
+    "com.unity.inputsystem": "1.7.0",
+    "com.unity.textmeshpro": "3.0.6",
+    "com.unity.test-framework": "1.1.33",
+    "com.unity.2d.sprite": "1.0.0",
+    "com.unity.ugui": "1.0.0",
+    "com.unity.modules.androidjni": "1.0.0",
+    "com.unity.modules.animation": "1.0.0",
+    "com.unity.modules.audio": "1.0.0",
+    "com.unity.modules.screencapture": "1.0.0",
+    "com.unity.modules.ui": "1.0.0",
+    "com.unity.modules.unityanalytics": "1.0.0",
+    "com.unity.modules.video": "1.0.0",
+    "app.rive.rive-unity": "0.1.171"
+  },
+  "scopedRegistries": [
+    {
+      "name": "npmjs",
+      "url": "https://registry.npmjs.org",
+      "scopes": [
+        "app.rive"
+      ]
+    }
+  ],
+  "testables": [
+    "com.unity.test-framework"
+  ]
+}

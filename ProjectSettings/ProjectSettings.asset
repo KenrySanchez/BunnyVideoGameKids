@@ -1,0 +1,504 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!129 &1
+PlayerSettings:
+  m_ObjectHideFlags: 0
+  serializedVersion: 24
+  productGUID: 4e6f636f6e656a6f50617363756100
+  AndroidProfiler: 0
+  AndroidFilterTouchesWhenObscured: 0
+  AndroidEnableSustainedPerformanceMode: 0
+  defaultScreenOrientation: 1
+  targetDevice: 2
+  useOnDemandResources: 0
+  accelerometerFrequency: 60
+  companyName: TuEmpresa
+  productName: ConejoPascuaVideollamada
+  defaultCursor: {fileID: 0}
+  cursorHotspot: {x: 0, y: 0}
+  m_SplashScreenBackgroundColor: {r: 0.13333334, g: 0.17254902, b: 0.21568628, a: 1}
+  m_ShowUnitySplashScreen: 0
+  m_ShowUnitySplashLogo: 0
+  m_SplashScreenOverlayOpacity: 1
+  m_SplashScreenAnimation: 1
+  m_SplashScreenLogoStyle: 1
+  m_SplashScreenDrawMode: 0
+  m_SplashScreenBackgroundAnimationZoom: 1
+  m_SplashScreenLogoAnimationZoom: 1
+  m_SplashScreenBackgroundLandscapeAspect: 1
+  m_SplashScreenBackgroundPortraitAspect: 1
+  m_SplashScreenBackgroundLandscapeUvs:
+    serializedVersion: 2
+    x: 0
+    y: 0
+    width: 1
+    height: 1
+  m_SplashScreenBackgroundPortraitUvs:
+    serializedVersion: 2
+    x: 0
+    y: 0
+    width: 1
+    height: 1
+  m_SplashScreenLogos: []
+  m_VirtualRealitySplashScreen: {fileID: 0}
+  m_HolographicTrackingLossScreen: {fileID: 0}
+  defaultScreenWidth: 1024
+  defaultScreenHeight: 768
+  defaultScreenWidthWeb: 960
+  defaultScreenHeightWeb: 600
+  m_StereoRenderingPath: 0
+  m_ActiveColorSpace: 1
+  m_SpriteBatchVertexThreshold: 300
+  m_MTRendering: 1
+  mipStripping: 0
+  numberOfMipsStripped: 0
+  numberOfMipsStrippedPerMipmapLimitGroup: {}
+  m_StackTraceTypes: 010000000100000001000000010000000100000001000000
+  iosShowActivityIndicatorOnLoading: -1
+  androidShowActivityIndicatorOnLoading: -1
+  displayResolutionDialog: 0
+  iosUseCustomAppBackgroundBehavior: 0
+  iosAllowHTTPDownload: 1
+  allowedAutorotateToPortrait: 1
+  allowedAutorotateToPortraitUpsideDown: 0
+  allowedAutorotateToLandscapeRight: 1
+  allowedAutorotateToLandscapeLeft: 1
+  useOSAutorotation: 1
+  use32BitDisplayBuffer: 1
+  preserveFramebufferAlpha: 0
+  frameRateDontUseDefaultRate: 0
+  defaultFrameRate: 30
+  captureGameViewOnPlay: 0
+  enableCrashReportAPI: 0
+  locationUsageDescription:
+  microphoneUsageDescription:
+  cameraUsageDescription:
+  bluetoothUsageDescription:
+  networkUsageDescription:
+  switchNMETAOverride:
+  switchNetLibKey:
+  switchSocketMemoryPoolSize: 6144
+  switchSocketAllocatorPoolSize: 128
+  switchSocketConcurrencyLimit: 16
+  switchScreenResolutionBehavior: 2
+  switchUseCPUProfiler: 0
+  switchUseGOLDLinker: 0
+  switchFileCacheSize: 32768
+  switchNVNShaderPoolsGranularity: 33554432
+  switchNVNDefaultPoolsGranularity: 16777216
+  switchNVNOtherPoolsGranularity: 16777216
+  switchNVNMaxPublicTextureIDCount: 0
+  switchNVNMaxPublicSamplerIDCount: 0
+  switchNVNGraphicsFirmwareMemory: 32
+  stadiaPresentMode: 0
+  stadiaTargetFramerate: 0
+  vulkanNumSwapchainBuffers: 3
+  vulkanEnableSetSRGBWrite: 0
+  vulkanEnablePreTransform: 0
+  vulkanEnableLateAcquireNextImage: 0
+  vulkanEnableCommandBufferRecycling: 1
+  loadStoreDebugModeEnabled: 0
+  m_UseMacAppStoreValidation: 0
+  m_GpuSkinning: 0
+  m_GraphicsJobs: 0
+  m_GraphicsJobMode: 0
+  m_ImageEffectsInScene: 0
+  m_MainDisplayResolution: 0
+  m_MetalEditorSupport: 1
+  m_MetalAPIValidation: 1
+  m_MetalFramebufferOnly: 0
+  m_MetalDontCareLoadAction: 0
+  m_PointLightShadows: 0
+  m_FrameTimingStats: 0
+  m_OpenGLRequireES31: 0
+  m_OpenGLRequireES31AEP: 0
+  m_OpenGLRequireES32: 0
+  m_DownscaleFallbackOnPerformance: 0
+  m_MobileRenderingPath: 1
+  m_RenderingPath: 1
+  m_MobileColorSpace: 0
+  m_ColorGamut: 00000000
+  m_ColorGamutForMac: 00000000
+  m_UseDX11: 1
+  m_UseStereoDisplay: 0
+  m_StereoSeparation: 0.022
+  m_StereoConvergence: 10
+  m_StereoCapturePass: 0
+  m_UseHDRDisplay: 0
+  m_HDRBitDepth: 0
+  m_D3DHDRBitDepth: 0
+  m_HybridGraphicsList: []
+  m_GlobalGraphicsAPIs: 0
+  m_GraphicsAPIs: 10000000
+  m_TargetGlesGraphics: 1
+  m_RequireES2: 0
+  m_RequireES3: 0
+  m_LightmapEncodingQuality: 1
+  m_HDRCubemapEncodingQuality: 1
+  m_LightmapStreamingEnabled: 0
+  m_LightmapStreamingPriority: 0
+  m_EnableInternalProfiler: 0
+  m_ActionOnDotNetUnhandledException: 1
+  m_LogObjCUncaughtExceptions: 1
+  m_EnableCrashReportAPI: 0
+  m_BuildTargetGroup: 2
+  m_EnableDotNet: 0
+  m_UIPrerenderedIcon: 0
+  m_UIRequiresPersistentWiFi: 0
+  m_UIRequiresFullScreen: 1
+  m_UIStatusBarHidden: 1
+  m_UIStatusBarStyle: 0
+  m_IOSAllowHTTPDownload: 1
+  m_SubmitAnalytics: 0
+  m_UseAnimatedAutorotation: 1
+  m_Has32BitDisplayBuffer: 1
+  m_PreloadedAssets: []
+  m_RuntimeIdentifierOverride:
+  m_TemplateCustomTags: {}
+  m_GIWorkflowMode: 0
+  m_GICache:
+    m_MaximumSize: 10
+    m_CustomCacheLocation: 0
+    m_CachePath:
+    m_CompressionLevel: 2
+    m_IgnoreProjectName: 0
+  m_ColorSpace: 1
+  m_UseLegacyProbeSampleCount: 0
+  m_AssetPipelineVersion: 2
+  bundleVersion: 0.1.0
+  preloadedAssets: []
+  metroInputSource: 0
+  wsaTransparentSwapchain: 0
+  m_HolographicPauseOnTrackingLoss: 1
+  xboxPIXTextureCapture: 0
+  xboxEnableAvatar: 0
+  xboxEnableKinect: 0
+  xboxEnableKinectAutoTracking: 0
+  xboxEnableFitbitEnabled: 0
+  xboxEnableSpeech: 0
+  xboxAdditionalCapabilities: 0
+  xboxEnableHeadOrientation: 0
+  xboxEnableVoiceInput: 0
+  xboxEnableEntitlements: 0
+  xboxLiveAutoSignIn: 0
+  resolutionDialogBanner: {fileID: 0}
+  m_AndroidBundleVersionCode: 1
+  m_AndroidMinSdkVersion: 22
+  m_AndroidTargetSdkVersion: 33
+  m_AndroidMaxAspectRatio: 2.1
+  m_AndroidSupportedAspectRatio: 1
+  m_AndroidPreferredInstallLocation: 1
+  appleEnableAutomaticSigning: 0
+  appleEnableProvisionalPushNotifications: 0
+  appleEnableBuiltInCacheServerSupport: 0
+  iOSManualProvisioningProfileID:
+  iOSManualProvisioningProfileType: 0
+  tvOSManualProvisioningProfileID:
+  tvOSManualProvisioningProfileType: 0
+  iOSXcodeBuildConfig: 0
+  m_TVOSRequireExtendedGameController: 0
+  playFadeTime: 0.1
+  allowedAutorotateToPortrait: 1
+  allowedAutorotateToPortraitUpsideDown: 0
+  allowedAutorotateToLandscapeRight: 1
+  allowedAutorotateToLandscapeLeft: 1
+  m_AndroidEnableDepthFirstJobSchedule: 0
+  m_AndroidEnableOptimizedFramePacing: 1
+  m_AndroidResizableWindow: 0
+  m_AndroidDefaultWindowWidth: 1024
+  m_AndroidDefaultWindowHeight: 768
+  m_AndroidMinimumWindowWidth: 400
+  m_AndroidMinimumWindowHeight: 300
+  m_AndroidFullscreenMode: 1
+  m_AndroidAllowedAPILevel: 22
+  m_AndroidCodeStripping: 0
+  m_AndroidUseLegacySdkTools: 0
+  m_AndroidObbSplitEnabled: 0
+  m_AndroidObbFiles: []
+  m_AndroidBuildApkPerCpuArchitecture: 0
+  m_AndroidTVCompatibility: 0
+  m_AndroidIsGame: 1
+  m_AndroidEnableTango: 0
+  androidEnableBanner: 0
+  m_AndroidEnableArmv7: 1
+  m_AndroidEnableArm64: 1
+  m_AndroidEnablex86: 0
+  m_AndroidEnablex86_64: 0
+  m_AndroidSplashScreenDrawMode: 0
+  m_AndroidKeystorePass:
+  m_AndroidKeyaliasName:
+  m_AndroidKeyaliasPass:
+  m_AndroidBuildSystem: 0
+  m_AndroidPublicKeyFromKeystore:
+  m_AndroidTargetArchitectures: 3
+  m_AndroidTargetDevices: 0
+  m_AndroidVariantTiling: 0
+  m_AndroidSupportedABIs:
+  m_AndroidUseCustomKeystore: 0
+  m_AndroidKnownSigningKeys: []
+  m_EmbeddedLinuxEnableHardCodedResolution: 1
+  m_EmbeddedLinuxHardCodedResolutionX: 1920
+  m_EmbeddedLinuxHardCodedResolutionY: 1080
+  m_Windows10SDKVersion:
+  m_MetroUnprocessedPlugins: []
+  m_MetroCapabilities: {}
+  m_MetroFTAName:
+  m_MetroFTAFileTypes: []
+  m_MetroProtocolName:
+  m_XboxOneProductId:
+  m_XboxOneUpdateKey:
+  m_XboxOneSandboxId:
+  m_XboxOneContentId:
+  m_XboxOneTitleId:
+  m_XboxOneSCId:
+  m_XboxOneGameOsOverridePath:
+  m_XboxOnePackagingOverridePath:
+  m_XboxOneAppManifestOverridePath:
+  m_XboxOneVersion: 1.0.0.0
+  m_XboxOnePackageEncryption: 0
+  m_XboxOnePackageUpdateGranularity: 2
+  m_XboxOneDescription:
+  m_XboxOneSupportedLanguages: []
+  m_XboxOneCapability: []
+  m_XboxOneGameRating: {}
+  m_XboxOneIsContentPackage: 0
+  m_XboxOneEnhancedXboxCompatibilityMode: 0
+  m_XboxOneEnableTypeOptimization: 0
+  m_XboxOneSocketNames: []
+  m_XboxOneSplashScreen: {fileID: 0}
+  m_XboxOneAllowedProductIds: []
+  m_XboxOnePersistentLocalStorageSize: 0
+  m_XboxOneXTitleMemory: 8
+  m_XboxOneOverrideIdentifier:
+  m_XboxOneOverrideLanguage: 0
+  m_XboxOneOverrideRegion: 0
+  m_PS4NPAgeRating: 12
+  m_PS4NPTitleSecret:
+  m_PS4NPTrophyPackPath:
+  m_PS4ParentalLevel: 1
+  m_PS4ContentID: ED1633-NPXX51362_00-XXXXXXXXYYYYZZZZ
+  m_PS4Category: 0
+  m_PS4MasterVersion: 01.00
+  m_PS4AppVersion: 01.00
+  m_PS4AppType: 0
+  m_PS4ParamSFXPath:
+  m_PS4VideoOutPixelFormat: 0
+  m_PS4VideoOutInitialWidth: 1920
+  m_PS4VideoOutBaseModeInitialWidth: 1920
+  m_PS4VideoOutReprojectionRate: 60
+  m_PS4PronunciationXMLPath:
+  m_PS4PronunciationSIGPath:
+  m_PS4BackgroundImagePath:
+  m_PS4StartupImagePath:
+  m_PS4StartupImagesFolder:
+  m_PS4IconImagesFolder:
+  m_PS4SaveDataImagePath:
+  m_PS4SdkOverride:
+  m_PS4BGMPath:
+  m_PS4ShareFilePath:
+  m_PS4ShareOverlayImagePath:
+  m_PS4PrivacyGuardImagePath:
+  m_PS4ExtraSceSysFile:
+  m_PS4NPtitleDatPath:
+  m_PS4RemotePlayKeyAssignment: -1
+  m_PS4PlayTogetherPlayerCount: 0
+  m_PS4EnterButtonAssignment: 1
+  m_PS4ApplicationParam1: 0
+  m_PS4ApplicationParam2: 0
+  m_PS4ApplicationParam3: 0
+  m_PS4ApplicationParam4: 0
+  m_PS4DownloadDataSize: 0
+  m_PS4GarlicHeapSize: 2048
+  m_PS4ProGarlicHeapSize: 2560
+  proGarlicHeapSize: 2560
+  m_PS4Passcode: frAQBc8Wsa1xVPfvJcrgRYwTiizs2trQ
+  m_PS4pnSessions: 1
+  m_PS4pnPresence: 1
+  m_PS4pnFriends: 1
+  m_PS4pnGameCustomData: 1
+  m_PS4SharePlay: 1
+  m_PS4NpTitle:
+  m_PS4NpTitleSecret:
+  m_PS4NpAgeRating: 12
+  m_PS4NpContentID: ED1633-NPXX51362_00-XXXXXXXXYYYYZZZZ
+  m_PS4NpOnlineID:
+  m_PS4BackgroundMusicPath:
+  m_PS4AllowStreaming: 0
+  m_PS4UseReferenceFrameRate60: 0
+  m_PS4UseAudio3dBackend: 0
+  m_PS4SocialScreenEnabled: 0
+  m_PS4ScriptOptimizationLevel: 0
+  m_PS4Audio3dVirtualSpeakerCount: 14
+  m_ps4pnSessionMaxUsers: 1
+  m_PS4IncludedModules: []
+  m_PS4VideoRecordingFeaturesUsed: 0
+  m_PS4ContentSearchFeaturesUsed: 0
+  m_PS4CompatibilityPS5: 0
+  m_PS4AllowPS5Detection: 0
+  m_PS4GPU800MHz: 1
+  m_PS4AddUSSHM: 1
+  m_PS4UsePS5Timeline: 0
+  targetPlatform: 13
+  m_ApiCompatibilityLevel: 6
+  m_RuntimeClassBuildRemovedAssemblies: []
+  m_PortableUIAtlasSize: 2
+  m_PortableUIAtlasResolution: 0
+  m_ActiveBuildTargetGroup: 2
+  m_UseMeshDeformation: 0
+  m_MeshDeformationCPUBufferSize: 0
+  scriptingRuntimeVersion: 1
+  gcIncremental: 1
+  assemblyVersionValidation: 1
+  m_StackTraceTypes: 010000000100000001000000010000000100000001000000
+  m_EngineCodeStripping: 0
+  m_ManagedStrippingLevel: 0
+  m_DefaultShaderChunkSizeInMB: 16
+  m_DefaultShaderChunkCount: 0
+  m_SpritePackerMode: 0
+  m_SpritePackerPaddingPower: 1
+  m_EtcTextureFastCompressor: 1
+  m_EtcTextureBestCompressor: 4
+  m_EtcTextureNormalCompressor: 2
+  m_EtcTextureCompressorBehavior: 1
+  m_CrunchCompressorQuality: 50
+  m_ForceText: 1
+  m_UploadClearedTextureDataAfterCreationFromScript: 0
+  m_IncrementalGarbageCollection: 1
+  m_UseLegacyClothInterDependence: 0
+  m_TemplateContainerValues:
+    m_TemplateVersion: 1
+    m_ProjectName: ConejoPascuaVideollamada
+    m_OrganizationName: TuEmpresa
+    m_ProjectId:
+  m_VuforiaEnabled: 0
+  m_PerformReimportOfCompressedAssetsOnUpgrade: 0
+  scriptingDefineSymbols:
+    13:
+  platformArchitecture: {}
+  scriptingBackend:
+    Android: 1
+  il2cppCompilerConfiguration:
+    Android: 1
+  managedStrippingLevel:
+    Android: 1
+  platformStaticBatching: {}
+  platformDynamicBatching: {}
+  playerDataPath:
+  forceSingleInstance: 0
+  fullscreenMode: 1
+  visibleInBackground: 1
+  allowFullscreenSwitch: 1
+  restrictedRenderingPath: 0
+  flipNormalsMapY: 0
+  macRetinaSupport: 1
+  runInBackground: 0
+  captureSingleScreen: 0
+  muteOtherAudioSources: 0
+  Prepare IOS For Recording: 0
+  Force IOS Speakers When Recording: 0
+  deferSystemGesturesMode: 0
+  hideHomeButton: 0
+  submitAnalytics: 0
+  usePlayerLog: 1
+  dedicatedServerOptimizations: 0
+  bakeCollisionMeshes: 0
+  strictShaderVariantMatching: 0
+  forceSingleInstance: 0
+  useFlipModelSwapchain: 1
+  m_SupportedPlatforms: 0
+  m_VRSettings:
+    cardboard:
+      depthFormat: 0
+      enableTransitionView: 0
+    daydream:
+      depthFormat: 0
+      useSustainedPerformanceMode: 0
+      enableVideoLayer: 0
+      useProtectedVideoMemory: 0
+      minimumSupportedHeadTracking: 0
+      maximumSupportedHeadTracking: 1
+    hololens:
+      depthFormat: 1
+      depthBufferSharingEnabled: 1
+    lumin:
+      depthFormat: 0
+      frameTiming: 2
+      enableGLCache: 0
+      glCacheMaxBlobSize: 524288
+      glCacheMaxFileSize: 8388608
+    oculus:
+      sharedDepthBuffer: 1
+      dashSupport: 1
+      lowOverheadMode: 0
+      optimizeBufferDiscards: 1
+      phoneHMDMounting: 0
+      protectedContext: 0
+      v2Signing: 1
+      enableExperimentalFeatures: 0
+    openVR:
+      stereoRenderingMode: 0
+      useControllersForNavigation: 1
+      useDashboardOverlayForDesktop: 1
+      mirrorViewMode: 0
+      desktopEditorEmulation: 0
+    split-screen-emulation:
+      overlay:
+        enabled: 0
+        renderMode: 0
+        useCustomConfig: 0
+  m_BuildTargetIcons: []
+  m_BuildTargetPlatformIcons: []
+  m_BuildTargetBatching:
+  - m_BuildTarget: Standalone
+    m_StaticBatching: 1
+    m_DynamicBatching: 0
+  - m_BuildTarget: tvOS
+    m_StaticBatching: 1
+    m_DynamicBatching: 0
+  - m_BuildTarget: Android
+    m_StaticBatching: 1
+    m_DynamicBatching: 0
+  - m_BuildTarget: iPhone
+    m_StaticBatching: 1
+    m_DynamicBatching: 0
+  - m_BuildTarget: WebGL
+    m_StaticBatching: 0
+    m_DynamicBatching: 0
+  m_BuildTargetGraphicsAPIs:
+  - m_BuildTarget: iphone
+    m_APIs: 10000000
+    m_Automatic: 0
+  - m_BuildTarget: tvOS
+    m_APIs: 10000000
+    m_Automatic: 0
+  - m_BuildTarget: Android
+    m_APIs: 60000000
+    m_Automatic: 1
+  - m_BuildTarget: WebGL
+    m_APIs: 0b000000
+    m_Automatic: 0
+  m_BuildTargetVRSettings: []
+  m_DefaultShapeImporterSettings:
+    m_SpriteMode: 1
+    m_SpriteExtrude: 1
+    m_SpriteMeshType: 1
+    m_Alignment: 0
+    m_SpritePivot: {x: 0.5, y: 0.5}
+    m_SpritePixelsToUnits: 100
+    m_SpriteBorder: {x: 0, y: 0, z: 0, w: 0}
+    m_SpriteGenerateFallbackPhysicsShape: 1
+  m_OpenGLES31Support: 0
+  m_OpenGLES31AEPSupport: 0
+  m_OpenGLES32Support: 0
+  m_MobileRenderingPath: 1
+  m_RenderingPath: 1
+  m_LightmapEncodingQuality: 1
+  m_HDRCubemapEncodingQuality: 1
+  m_LightmapStreamingEnabled: 0
+  m_LightmapStreamingPriority: 0
+  m_UseLegacyProbeSampleCount: 0
+  m_FrameTimingStats: 0
+  m_VirtualTexturingSupportEnabled: 0
+  m_VTOnlyMasterTextureLimit: 0
+  m_InsightRegulationCompliance: 0
+  m_EnableEditorAnalytics: 0
